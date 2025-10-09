@@ -14,6 +14,7 @@ diabetes_dataset = pd.read_csv("diabetes.csv")
 
 # 2. Split features and target
 X = diabetes_dataset.drop(columns="Outcome", axis=1)
+X.drop(columns=["Pregnancies","SkinThickness","Insulin"],inplace=True)
 Y = diabetes_dataset["Outcome"]
 
 # 3. Standardize the features

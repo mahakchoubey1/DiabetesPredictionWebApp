@@ -29,11 +29,11 @@ def main():
     st.title("🩺 Diabetes Prediction Web App")
 
     # User inputs
-    Pregnancies = st.number_input("Pregnancies", min_value=0, step=1)
+    #Pregnancies = st.number_input("Pregnancies", min_value=0, step=1)
     Glucose = st.number_input("Glucose Level", min_value=0.0)
     BloodPressure = st.number_input("Blood Pressure", min_value=0.0)
-    SkinThickness = st.number_input("Skin Thickness", min_value=0.0)
-    Insulin = st.number_input("Insulin Level", min_value=0.0)
+    #SkinThickness = st.number_input("Skin Thickness", min_value=0.0)
+    #Insulin = st.number_input("Insulin Level", min_value=0.0)
     BMI = st.number_input("BMI", min_value=0.0, format="%.1f")
     DiabetesPedigreeFunction = st.number_input("Diabetes Pedigree Function", min_value=0.0, format="%.3f")
     Age = st.number_input("Age", min_value=0, step=1)
@@ -41,7 +41,7 @@ def main():
     # Prediction
     if st.button("Diabetes Test Result"):
         diagnosis = diabetes_prediction(
-            [Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age]
+            [ Glucose, BloodPressure, BMI, DiabetesPedigreeFunction, Age]
         )
         st.success(diagnosis)
 
