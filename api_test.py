@@ -7,7 +7,7 @@ import json
 import requests
 
 url = 'http://127.0.0.1:8000/diabetes_prediction'
-f
+
 
 input_data_for_model = {
     'Glucose': 116,
