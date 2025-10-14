@@ -14,7 +14,9 @@ diabetes_dataset = pd.read_csv("diabetes.csv")
 
 # 2. Split features and target
 X = diabetes_dataset.drop(columns="Outcome", axis=1)
-X.drop(columns=["Pregnancies","SkinThickness","Insulin"],inplace=True)
+#X.drop(columns=["Pregnancies","SkinThickness","Insulin"],inplace=True)# for streamlit
+X.drop(columns=["Pregnancies","SkinThickness"],inplace=True)# for fastapi
+
 Y = diabetes_dataset["Outcome"]
 
 # 3. Standardize the features
@@ -39,10 +41,10 @@ test_acc = accuracy_score(Y_test, X_test_prediction)
 print(f"✅ Training Accuracy: {train_acc:.2f}")
 print(f"✅ Test Accuracy: {test_acc:.2f}")
 
-# 7. Save model + scaler together
+# 7. Save model + scaler together  for streamlit one
+
 with open("diabetes_model.pkl", "wb") as f:
     pickle.dump((scaler, classifier), f)
 
 print("🎉 Model and scaler saved as diabetes_model.pkl")
-
 
